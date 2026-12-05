@@ -14,10 +14,14 @@ fn count_vec(input: String) -> Vec<(String, i32)> {
     count_vec
 }
 
-fn part1(input: String)  -> String {
+fn part1(input: String) -> String {
     let count = count_vec(input);
     // top three most common lines
-    let top_three: Vec<i32> = count.iter().take(3).map(|x| x.0.parse::<i32>().unwrap()).collect();
+    let top_three: Vec<i32> = count
+        .iter()
+        .take(3)
+        .map(|x| x.0.parse::<i32>().unwrap())
+        .collect();
     // return the multiplication of the top three most common lines
     top_three.iter().product::<i32>().to_string()
 }
@@ -25,7 +29,12 @@ fn part1(input: String)  -> String {
 fn part2(input: String) -> String {
     let count = count_vec(input);
     // top three least common lines
-    let least_three: Vec<i32> = count.iter().rev().take(3).map(|x| x.0.parse::<i32>().unwrap()).collect();
+    let least_three: Vec<i32> = count
+        .iter()
+        .rev()
+        .take(3)
+        .map(|x| x.0.parse::<i32>().unwrap())
+        .collect();
     // return the multiplication of the top three least common lines
     least_three.iter().product::<i32>().to_string()
 }
